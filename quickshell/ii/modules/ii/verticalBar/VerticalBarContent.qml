@@ -112,6 +112,7 @@ Item { // Bar content region
 
             Bar.Workspaces {
                 id: workspacesWidget
+                screen: root.screen
                 vertical: true
                 MouseArea {
                     // Right-click to toggle overview
