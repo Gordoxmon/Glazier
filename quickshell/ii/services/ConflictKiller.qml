@@ -33,7 +33,8 @@ Singleton {
                 var openDialog = false;
                 if (conflictingTrays) {
                     if (!Config.options.conflictKiller.autoKillTrays) openDialog = true;
-                    else Quickshell.execDetached(["killall", "kded6"])
+                    // Nix wraps kded6, so its process name is ".kded6-wrapped" and killall kded6 never matches.
+                    else Quickshell.execDetached(["pkill", "-f", "bin/kded6"])
                 }
                 if (conflictingNotifications) {
                     if (!Config.options.conflictKiller.autoKillNotificationDaemons) openDialog = true;
