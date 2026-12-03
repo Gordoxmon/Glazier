@@ -103,7 +103,8 @@ Scope {
 
                     BarContent {
                         id: barContent
-                        
+                        screen: barLoader.modelData
+
                         implicitHeight: Appearance.sizes.barHeight
                         anchors {
                             right: parent.right

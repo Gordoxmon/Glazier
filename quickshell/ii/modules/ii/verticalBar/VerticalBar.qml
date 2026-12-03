@@ -98,7 +98,8 @@ Scope {
 
                     VerticalBarContent {
                         id: barContent
-                        
+                        screen: barLoader.modelData
+
                         implicitWidth: Appearance.sizes.verticalBarWidth
                         anchors {
                             top: parent.top

@@ -14,7 +14,8 @@ import Quickshell.Hyprland
 ButtonMouseArea {
     id: root
 
-    readonly property HyprlandMonitor monitor: Hyprland.monitorFor(root.QsWindow.window?.screen)
+    property var screen: root.QsWindow.window?.screen
+    readonly property HyprlandMonitor monitor: Hyprland.monitorFor(screen)
     WorkspaceModel {
         id: wsModel
         monitor: root.monitor
