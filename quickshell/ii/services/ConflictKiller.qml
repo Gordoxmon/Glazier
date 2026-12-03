@@ -33,8 +33,9 @@ Singleton {
                 var openDialog = false;
                 if (conflictingTrays) {
                     if (!Config.options.conflictKiller.autoKillTrays) openDialog = true;
-                    // Nix wraps kded6, so its process name is ".kded6-wrapped" and killall kded6 never matches.
-                    else Quickshell.execDetached(["pkill", "-f", "bin/kded6"])
+                    // Only its statusnotifierwatcher module conflicts with the tray. Killing kded6 would also
+                    // take soliduiserver (Dolphin's LUKS and mount prompts) with it.
+                    else Quickshell.execDetached(["busctl", "--user", "call", "org.kde.kded6", "/kded", "org.kde.kded6", "unloadModule", "s", "statusnotifierwatcher"])
                 }
                 if (conflictingNotifications) {
                     if (!Config.options.conflictKiller.autoKillNotificationDaemons) openDialog = true;
